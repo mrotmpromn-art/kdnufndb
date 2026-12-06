@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/FlippableTable.tscn" id="3_table"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="4_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/SecretWall.tscn" id="5_sw"]
+[ext_resource type="Script" path="res://scripts/RoomController.gd" id="6_room"]
+
+[sub_resource type="RectangleShape2D" id="wall_h"]
+size = Vector2(800, 16)
+
+[sub_resource type="RectangleShape2D" id="wall_v"]
+size = Vector2(16, 480)
+
+[sub_resource type="RectangleShape2D" id="pit_shape"]
+size = Vector2(80, 60)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.16, 0.15, 0.18, 1)
+polygon = PackedVector2Array(0, 0, 800, 0, 800, 480, 0, 480)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(400, 8)
+shape = SubResource("wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(400, 472)
+shape = SubResource("wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 240)
+shape = SubResource("wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(792, 240)
+shape = SubResource("wall_v")
+
+[node name="WaterVisual" type="Polygon2D" parent="."]
+position = Vector2(300, 380)
+color = Color(0.2, 0.4, 0.75, 0.55)
+polygon = PackedVector2Array(-48, -48, 48, -48, 48, 48, -48, 48)
+
+[node name="OilVisual" type="Polygon2D" parent="."]
+position = Vector2(600, 150)
+color = Color(0.25, 0.2, 0.12, 0.7)
+polygon = PackedVector2Array(-48, -48, 48, -48, 48, 48, -48, 48)
+
+[node name="Pit" type="Area2D" parent="."]
+position = Vector2(720, 400)
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pit"]
+shape = SubResource("pit_shape")
+
+[node name="PitVisual" type="Polygon2D" parent="Pit"]
+color = Color(0.02, 0.02, 0.04, 1)
+polygon = PackedVector2Array(-40, -30, 40, -30, 40, 30, -40, 30)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(200, 240)
+
+[node name="Table" parent="." instance=ExtResource("3_table")]
+position = Vector2(500, 260)
+
+[node name="Enemy1" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(650, 300)
+
+[node name="Enemy2" parent="." instance=ExtResource("4_enemy")]
+position = Vector2(420, 120)
+
+[node name="SecretWall" parent="." instance=ExtResource("5_sw")]
+position = Vector2(120, 80)
+
+[node name="RoomController" type="Node2D" parent="."]
+position = Vector2(400, 240)
+script = ExtResource("6_room")
