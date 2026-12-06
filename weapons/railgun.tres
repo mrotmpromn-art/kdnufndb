@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/WeaponData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "railgun"
+display_name = "Railgun"
+type = 2
+damage = 45.0
+fire_rate = 1.0
+magazine_size = 4
+reload_time = 1.6
+charge_time = 1.0
+projectile_speed = 1100.0
+projectile_gravity = 0.0
+bounces = 0
+lifetime = 2.0
+infinite_ammo = false
+reserve_ammo = 60
+dps_cap_immune = true
+heavy = true

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Projectile.gd" id="1_proj"]
+
+[sub_resource type="CircleShape2D" id="p_shape"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="h_shape"]
+radius = 5.0
+
+[node name="Projectile" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_proj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("p_shape")
+
+[node name="Sprite" type="Polygon2D" parent="."]
+color = Color(1, 0.9, 0.4, 1)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("h_shape")

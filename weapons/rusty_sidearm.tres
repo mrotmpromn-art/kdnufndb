@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/WeaponData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "rusty_sidearm"
+display_name = "Rusty Sidearm"
+type = 0
+damage = 5.5
+fire_rate = 4.5
+magazine_size = 8
+reload_time = 1.1
+active_reload = true
+active_reload_zone_start = 0.55
+active_reload_zone_end = 0.8
+active_reload_buff = 1.5
+spread_angle = 4.0
+projectile_speed = 620.0
+projectile_gravity = 0.0
+bounces = 1
+lifetime = 1.6
+infinite_ammo = false
+reserve_ammo = 180
+reflectable = false
+dps_cap_immune = false
+sets_fire = false
+heavy = false

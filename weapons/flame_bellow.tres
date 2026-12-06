@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/WeaponData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "flame_bellow"
+display_name = "Flame Bellow"
+type = 1
+damage = 60.0
+fire_rate = 10.0
+magazine_size = 60
+reload_time = 1.8
+spread_angle = 2.0
+beam_range = 220.0
+beam_tick_interval = 0.05
+beam_width = 7.0
+beam_color = Color(1, 0.45, 0.1, 1)
+infinite_ammo = false
+reserve_ammo = 400
+sets_fire = true
+heavy = false
